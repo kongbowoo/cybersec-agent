@@ -1,0 +1,10 @@
+services:
+  cybersec-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    # If the model server runs on the host, configure LLM_BASE_URL to the
+    # host-reachable address (for example host.docker.internal on Docker Desktop).
