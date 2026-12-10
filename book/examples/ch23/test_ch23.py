@@ -1,10 +1,21 @@
 import unittest
-from ch23 import route
+from ch23 import route, build
 
 class ChapterTests(unittest.TestCase):
-    def test_1(self):
-        self.assertEqual(route({'pps':1000,'status':''}),'review')
-    def test_2(self):
-        self.assertEqual(route({'pps':999,'status':''}),'record')
-    def test_3(self):
-        with self.assertRaises(ValueError): route({'pps':-1,'status':''})
+    def test_boundary(self):
+        self.assertEqual(route({"pps": 1000}), "review")
+    def test_low(self):
+        self.assertEqual(route({"pps": 999}), "record")
+    def test_invalid(self):
+        for value in (-1, True, "1000", None):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                route({"pps": value})
+    def test_checkpoint(self):
+        try:
+            import langgraph
+        except ImportError:
+            self.skipTest("langgraph not installed")
+        app = build()
+        config = {"configurable": {"thread_id": "test"}}
+        app.invoke({"pps": 1200, "status": ""}, config)
+        self.assertEqual(app.get_state(config).values["status"], "review")
