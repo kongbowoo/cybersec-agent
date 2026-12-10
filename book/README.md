@@ -20,11 +20,11 @@
 
 ## 第 3 篇 大语言模型应用开发
 
-- [第 11 章 大语言模型工作原理](part03-llm/ch11.md)
-- [第 12 章 Token、上下文窗口与成本](part03-llm/ch12.md)
-- [第 13 章 Prompt 与上下文工程](part03-llm/ch13.md)
-- [第 14 章 OpenAI API 与结构化输出](part03-llm/ch14.md)
-- [第 15 章 Function Calling 与工具调用](part03-llm/ch15.md)
+- [第 11 章 大语言模型工作原理](part03-llm/ch11.md) — V2.0（测试待运行）
+- [第 12 章 Token、上下文窗口与成本](part03-llm/ch12.md) — V2.0（测试待运行）
+- [第 13 章 Prompt 与上下文工程](part03-llm/ch13.md) — V2.0（测试待运行）
+- [第 14 章 OpenAI API 与结构化输出](part03-llm/ch14.md) — V2.0（测试待运行）
+- [第 15 章 Function Calling 与工具调用](part03-llm/ch15.md) — V2.0（测试待运行）
 
 ## 第 4 篇 从零构建 AI Agent
 
@@ -85,6 +85,7 @@
 
 ## V2.0 修订进度
 
-- 第 1–10 章：已修订，独立实验与测试位于 `book/examples/`。
-- 第 2–10 章共 38 项测试待运行验证。
-- 第 11–50 章：初稿，待深度修订。
+- 第 1–15 章：已修订，独立实验与测试位于 `book/examples/`。
+- 第 2–15 章共 59 项测试待运行验证。
+- 第 14 章提供可选真实 API 示例，尚未联网验证。
+- 第 16–50 章：初稿，待深度修订。
