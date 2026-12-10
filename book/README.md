@@ -1,24 +1,58 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-以 Python 3.11+ 和 CyberSec Agent 为主线的中文实战教材。所有实验默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–30 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
 
-## 全书结构
+## 第 1 篇 认识 AI Agent
 
-| 篇 | 章节 | 主题 |
-|---|---|---|
-| 1 | 1–5 | 认识 AI Agent |
-| 2 | 6–10 | Python 开发基础 |
-| 3 | 11–15 | LLM 应用开发 |
-| 4 | 16–20 | 从零构建 Agent |
-| 5 | 21–25 | 框架与 MCP |
-| 6 | 26–30 | RAG 与记忆 |
-| 7 | 31–35 | 多智能体 |
-| 8 | 36–40 | 高级工程 |
-| 9 | 41–45 | 网络安全实战 |
-| 10 | 46–50 | 生产部署 |
+- [第 1 章 AI Agent 的概念与发展](part01-agent-basics/ch01.md)
+- [第 2 章 大语言模型、聊天机器人与 Agent](part01-agent-basics/ch02.md)
+- [第 3 章 感知、推理、规划与行动](part01-agent-basics/ch03.md)
+- [第 4 章 Agent 的核心架构](part01-agent-basics/ch04.md)
+- [第 5 章 第一个 AI Agent 程序](part01-agent-basics/ch05.md)
 
-## 正文章节
+## 第 2 篇 Python 开发基础
 
-- [第 6 章 Python 核心语法与数据结构](part02-python/ch06.md)（编写中）
+- [第 6 章 Python 核心语法与数据结构](part02-python/ch06.md)
+- [第 7 章 面向对象编程与类型注解](part02-python/ch07.md)
+- [第 8 章 装饰器、迭代器与生成器](part02-python/ch08.md)
+- [第 9 章 异步编程与并发执行](part02-python/ch09.md)
+- [第 10 章 HTTP、JSON、Git 与工程管理](part02-python/ch10.md)
 
-未链接章节尚未发布。每章提供原理、Mermaid 图、实验、练习与答案。
+## 第 3 篇 大语言模型应用开发
+
+- [第 11 章 大语言模型工作原理](part03-llm/ch11.md)
+- [第 12 章 Token、上下文窗口与成本](part03-llm/ch12.md)
+- [第 13 章 Prompt 与上下文工程](part03-llm/ch13.md)
+- [第 14 章 OpenAI API 与结构化输出](part03-llm/ch14.md)
+- [第 15 章 Function Calling 与工具调用](part03-llm/ch15.md)
+
+## 第 4 篇 从零构建 AI Agent
+
+- [第 16 章 Agent Loop 推理循环](part04-agent-core/ch16.md)
+- [第 17 章 ReAct 推理与行动模式](part04-agent-core/ch17.md)
+- [第 18 章 任务规划与任务分解](part04-agent-core/ch18.md)
+- [第 19 章 工具注册、选择与执行](part04-agent-core/ch19.md)
+- [第 20 章 状态管理与人机协同](part04-agent-core/ch20.md)
+
+## 第 5 篇 Agent 框架与 MCP
+
+- [第 21 章 OpenAI Agents SDK](part05-frameworks/ch21.md)
+- [第 22 章 LangChain 应用开发](part05-frameworks/ch22.md)
+- [第 23 章 LangGraph 工作流编排](part05-frameworks/ch23.md)
+- [第 24 章 MCP 协议原理与实现](part05-frameworks/ch24.md)
+- [第 25 章 CrewAI 与 AutoGen 框架对比](part05-frameworks/ch25.md)
+
+## 第 6 篇 RAG 与记忆系统
+
+- [第 26 章 Embedding 与向量表示](part06-rag-memory/ch26.md)
+- [第 27 章 向量数据库与语义检索](part06-rag-memory/ch27.md)
+- [第 28 章 RAG 系统设计与实现](part06-rag-memory/ch28.md)
+- [第 29 章 高级检索与知识引用](part06-rag-memory/ch29.md)
+- [第 30 章 短期记忆与长期记忆](part06-rag-memory/ch30.md)
+
+## 待发布
+
+- 第七篇 多智能体系统（31–35）
+- 第八篇 高级 Agent 工程（36–40）
+- 第九篇 网络安全 Agent 实战（41–45）
+- 第十篇 生产部署与持续优化（46–50）
