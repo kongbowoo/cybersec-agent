@@ -5,10 +5,10 @@
 ## 第 1 篇 认识 AI Agent
 
 - [第 1 章 AI Agent 的概念与发展](part01-agent-basics/ch01.md) — V2.0（8 项本地测试通过）
-- [第 2 章 大语言模型、聊天机器人与 Agent](part01-agent-basics/ch02.md)
-- [第 3 章 感知、推理、规划与行动](part01-agent-basics/ch03.md)
-- [第 4 章 Agent 的核心架构](part01-agent-basics/ch04.md)
-- [第 5 章 第一个 AI Agent 程序](part01-agent-basics/ch05.md)
+- [第 2 章 大语言模型、聊天机器人与 Agent](part01-agent-basics/ch02.md) — V2.0（测试待运行）
+- [第 3 章 感知、推理、规划与行动](part01-agent-basics/ch03.md) — V2.0（测试待运行）
+- [第 4 章 Agent 的核心架构](part01-agent-basics/ch04.md) — V2.0（测试待运行）
+- [第 5 章 第一个 AI Agent 程序](part01-agent-basics/ch05.md) — V2.0（测试待运行）
 
 ## 第 2 篇 Python 开发基础
 
@@ -81,3 +81,10 @@
 - [第 48 章 Docker 容器化部署](part10-production/ch48.md)
 - [第 49 章 GitHub Actions 与 CI/CD](part10-production/ch49.md)
 - [第 50 章 性能、成本优化与项目验收](part10-production/ch50.md)
+
+
+## V2.0 修订进度
+
+- 第 1–5 章：已修订，独立实验与测试位于 `book/examples/`。
+- 第 2–5 章新增 18 项测试，尚未运行验证。
+- 第 6–50 章：初稿，待深度修订。
