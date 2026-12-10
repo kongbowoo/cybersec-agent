@@ -1,10 +1,10 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–50 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1 章已完成本地八项实验测试，其余章节尚未统一验证。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
-- [第 1 章 AI Agent 的概念与发展](part01-agent-basics/ch01.md)
+- [第 1 章 AI Agent 的概念与发展](part01-agent-basics/ch01.md) — V2.0（8 项本地测试通过）
 - [第 2 章 大语言模型、聊天机器人与 Agent](part01-agent-basics/ch02.md)
 - [第 3 章 感知、推理、规划与行动](part01-agent-basics/ch03.md)
 - [第 4 章 Agent 的核心架构](part01-agent-basics/ch04.md)
