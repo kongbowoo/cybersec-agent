@@ -1,6 +1,6 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–30 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–35 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
@@ -50,9 +50,16 @@
 - [第 29 章 高级检索与知识引用](part06-rag-memory/ch29.md)
 - [第 30 章 短期记忆与长期记忆](part06-rag-memory/ch30.md)
 
+## 第 7 篇 多智能体系统
+
+- [第 31 章 多智能体系统架构](part07-multi-agent/ch31.md)
+- [第 32 章 Supervisor 与 Worker 模式](part07-multi-agent/ch32.md)
+- [第 33 章 Agent 通信与任务委派](part07-multi-agent/ch33.md)
+- [第 34 章 并行执行与共享状态](part07-multi-agent/ch34.md)
+- [第 35 章 多智能体研究助手实战](part07-multi-agent/ch35.md)
+
 ## 待发布
 
-- 第七篇 多智能体系统（31–35）
 - 第八篇 高级 Agent 工程（36–40）
 - 第九篇 网络安全 Agent 实战（41–45）
 - 第十篇 生产部署与持续优化（46–50）
