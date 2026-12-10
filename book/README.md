@@ -1,6 +1,6 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–45 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。当前发布第 1–50 章精简初稿；实验尚未统一运行验证。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
@@ -74,5 +74,10 @@
 - [第 44 章 DDoS 攻击分析与辅助防护 Agent](part09-cybersecurity/ch44.md)
 - [第 45 章 威胁情报与多智能体协同分析](part09-cybersecurity/ch45.md)
 
-## 待发布
-- 第十篇 生产部署与持续优化（46–50）
+## 第 10 篇 生产部署与持续优化
+
+- [第 46 章 FastAPI 服务开发](part10-production/ch46.md)
+- [第 47 章 Agent Web 管理界面](part10-production/ch47.md)
+- [第 48 章 Docker 容器化部署](part10-production/ch48.md)
+- [第 49 章 GitHub Actions 与 CI/CD](part10-production/ch49.md)
+- [第 50 章 性能、成本优化与项目验收](part10-production/ch50.md)
