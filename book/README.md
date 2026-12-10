@@ -28,11 +28,11 @@
 
 ## 第 4 篇 从零构建 AI Agent
 
-- [第 16 章 Agent Loop 推理循环](part04-agent-core/ch16.md)
-- [第 17 章 ReAct 推理与行动模式](part04-agent-core/ch17.md)
-- [第 18 章 任务规划与任务分解](part04-agent-core/ch18.md)
-- [第 19 章 工具注册、选择与执行](part04-agent-core/ch19.md)
-- [第 20 章 状态管理与人机协同](part04-agent-core/ch20.md)
+- [第 16 章 Agent Loop 推理循环](part04-agent-core/ch16.md) — V2.0（测试待运行）
+- [第 17 章 ReAct 推理与行动模式](part04-agent-core/ch17.md) — V2.0（测试待运行）
+- [第 18 章 任务规划与任务分解](part04-agent-core/ch18.md) — V2.0（测试待运行）
+- [第 19 章 工具注册、选择与执行](part04-agent-core/ch19.md) — V2.0（测试待运行）
+- [第 20 章 状态管理与人机协同](part04-agent-core/ch20.md) — V2.0（测试待运行）
 
 ## 第 5 篇 Agent 框架与 MCP
 
@@ -85,7 +85,7 @@
 
 ## V2.0 修订进度
 
-- 第 1–15 章：已修订，独立实验与测试位于 `book/examples/`。
-- 第 2–15 章共 59 项测试待运行验证。
+- 第 1–20 章：已修订，独立实验与测试位于 `book/examples/`。
+- 第 2–20 章共 80 项测试待运行验证。
 - 第 14 章提供可选真实 API 示例，尚未联网验证。
-- 第 16–50 章：初稿，待深度修订。
+- 第 21–50 章：初稿，待深度修订。
