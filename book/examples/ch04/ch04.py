@@ -1,26 +1,34 @@
 from collections.abc import Callable
 
 class Registry:
-    def __init__(self) -> None:
-        self.tools: dict[str, tuple[str, Callable[[], dict]]] = {}
+    """Registry whose access policy is supplied by trusted application setup."""
+
+    def __init__(self, permissions: dict[str, set[str]]) -> None:
+        self._permissions = {principal: frozenset(scopes)
+                             for principal, scopes in permissions.items()}
+        self._tools: dict[str, tuple[str, Callable[[], dict]]] = {}
 
     def register(self, name: str, scope: str, fn: Callable[[], dict]) -> None:
-        if name in self.tools:
+        if not name or not scope or not callable(fn):
+            raise ValueError("name, scope and callable function are required")
+        if name in self._tools:
             raise ValueError("duplicate tool")
-        self.tools[name] = (scope, fn)
+        self._tools[name] = (scope, fn)
 
-    def call(self, name: str, scopes: set[str]) -> dict:
-        if name not in self.tools:
+    def call(self, name: str, principal: str) -> dict:
+        if name not in self._tools:
             raise KeyError(name)
-        scope, fn = self.tools[name]
-        if scope not in scopes:
-            raise PermissionError(name)
+        if principal not in self._permissions:
+            raise PermissionError("unknown principal")
+        scope, fn = self._tools[name]
+        if scope not in self._permissions[principal]:
+            raise PermissionError("scope denied")
         return fn()
 
 def demo() -> Registry:
-    r = Registry()
-    r.register("telemetry","traffic:read",lambda: {"pps":1200})
+    r = Registry({"analyst": {"traffic:read"}})
+    r.register("telemetry", "traffic:read", lambda: {"pps": 1200})
     return r
 
 if __name__ == "__main__":
-    print(demo().call("telemetry",{"traffic:read"}))
+    print(demo().call("telemetry", "analyst"))
