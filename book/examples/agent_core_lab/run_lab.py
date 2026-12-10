@@ -59,6 +59,7 @@ def main() -> dict:
             "state": task.state,
             "task_id": task.task_id,
             "version": task.version,
+            "proposal": task.proposal,
             "digest": task.digest(),
             "note": "Simulated approval; no production policy or device was changed.",
         },
