@@ -36,11 +36,11 @@
 
 ## 第 5 篇 Agent 框架与 MCP
 
-- [第 21 章 OpenAI Agents SDK](part05-frameworks/ch21.md)
-- [第 22 章 LangChain 应用开发](part05-frameworks/ch22.md)
-- [第 23 章 LangGraph 工作流编排](part05-frameworks/ch23.md)
-- [第 24 章 MCP 协议原理与实现](part05-frameworks/ch24.md)
-- [第 25 章 CrewAI 与 AutoGen 框架对比](part05-frameworks/ch25.md)
+- [第 21 章 OpenAI Agents SDK](part05-frameworks/ch21.md) — V2.0（测试待运行）
+- [第 22 章 LangChain 应用开发](part05-frameworks/ch22.md) — V2.0（测试待运行）
+- [第 23 章 LangGraph 工作流编排](part05-frameworks/ch23.md) — V2.0（测试待运行）
+- [第 24 章 MCP 协议原理与实现](part05-frameworks/ch24.md) — V2.0（测试待运行）
+- [第 25 章 CrewAI 与 AutoGen 框架对比](part05-frameworks/ch25.md) — V2.0（测试待运行）
 
 ## 第 6 篇 RAG 与记忆系统
 
@@ -85,7 +85,7 @@
 
 ## V2.0 修订进度
 
-- 第 1–20 章：已修订，独立实验与测试位于 `book/examples/`。
-- 第 2–20 章共 80 项测试待运行验证。
-- 第 14 章提供可选真实 API 示例，尚未联网验证。
-- 第 21–50 章：初稿，待深度修订。
+- 第 1–25 章：已修订，独立实验与测试位于 `book/examples/`。
+- 第 2–25 章共 92 项测试待运行验证。
+- 第 14、21–25 章的真实 API 或框架示例尚未验证兼容性。
+- 第 26–50 章：初稿，待深度修订。
