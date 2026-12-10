@@ -1,6 +1,6 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～15 章已完成首轮 V2.1 静态评审与部分整改；变更位于 docs/v2.1-review 分支，尚未合并。测试待运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～20 章已完成首轮 V2.1 静态评审与部分整改；变更位于 docs/v2.1-review 分支，尚未合并。测试待运行验证。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
@@ -33,6 +33,7 @@
 - [第 18 章 任务规划与任务分解](part04-agent-core/ch18.md) — V2.0（测试待运行）
 - [第 19 章 工具注册、选择与执行](part04-agent-core/ch19.md) — V2.0（测试待运行）
 - [第 20 章 状态管理与人机协同](part04-agent-core/ch20.md) — V2.0（测试待运行）
+- **第 16～20 章综合实验：** [Agent Core Integrated Lab](examples/agent_core_lab/README.md)，模拟只读 DDoS 遥测研判，串联 Agent Loop、ReAct、DAG 规划、工具授权与版本审批。
 
 ## 第 5 篇 Agent 框架与 MCP
 
@@ -88,7 +89,8 @@
 - 第 1～5 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part01-ch01-ch05-review.md)。测试待运行。
 - 第 6～10 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part02-ch06-ch10-review.md)。测试待运行。
 - 第 11～15 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part03-ch11-ch15-review.md)。测试待运行。
-- 第 16～25 章：待逐章评审。
+- 第 16～20 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part04-ch16-ch20-review.md)。40 项章节测试及 3 项综合测试待运行。
+- 第 21～25 章：待逐章评审。
 - V2.1 变更位于独立分支 `docs/v2.1-review`，未覆盖 main 原稿。
 
 ## V2.0 修订进度
