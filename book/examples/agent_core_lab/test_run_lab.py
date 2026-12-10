@@ -17,4 +17,4 @@ class IntegratedLabTests(unittest.TestCase):
 
     def test_result_explicitly_says_no_mitigation(self):
         result = main()
-        self.assertIn("No mitigation is executed", result["approval"]["note"])
+        self.assertIn("No mitigation is executed", result["approval"]["proposal"])
