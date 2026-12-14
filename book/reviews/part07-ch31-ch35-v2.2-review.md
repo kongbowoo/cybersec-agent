@@ -68,7 +68,7 @@ book/examples/multi_agent_lab/
 | 端到端研究流程 | 4 |
 | **合计** | **34** |
 
-GitHub Actions 实际运行结果：34 项测试全部通过，语法编译通过，离线研究演示成功。[查看 CI 运行记录](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227210610)。工作流：`.github/workflows/ch31-35-tests.yml`。
+GitHub Actions 实际运行结果：34 项测试全部通过，语法编译通过，离线研究演示成功；综合实验由 Supervisor 实际分派三个 Worker，Supervisor 调用计数也纳入测试。[查看 CI 运行记录](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227417631)。工作流：`.github/workflows/ch31-35-tests.yml`。
 
 ## 五、已知限制与安全边界
 
