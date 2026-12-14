@@ -3,7 +3,7 @@ import math
 import re
 from collections import Counter
 
-TOKEN = re.compile(r"[a-z0-9]+|[\\u4e00-\\u9fff]", re.IGNORECASE)
+TOKEN = re.compile(r"[a-z0-9]+|[一-鿿]", re.IGNORECASE)
 
 def tokenize(text: str) -> list[str]:
     if not isinstance(text, str):
