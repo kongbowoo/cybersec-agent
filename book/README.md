@@ -1,6 +1,6 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～30 章已完成首轮 V2.1 静态评审与部分整改；第 26～30 章的 32 项 Python 3.11 CI 测试已全部通过；变更位于 docs/v2.1-review 分支，尚未合并。测试待运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～35 章已完成首轮修订；第 26～30 章的 32 项 Python 3.11 CI 测试已通过。第 31～35 章 V2.2 多智能体实验正在独立分支 docs/v2.2-multi-agent 验证，未合并 main。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
@@ -54,11 +54,16 @@
 
 ## 第 7 篇 多智能体系统
 
-- [第 31 章 多智能体系统架构](part07-multi-agent/ch31.md)
-- [第 32 章 Supervisor 与 Worker 模式](part07-multi-agent/ch32.md)
-- [第 33 章 Agent 通信与任务委派](part07-multi-agent/ch33.md)
-- [第 34 章 并行执行与共享状态](part07-multi-agent/ch34.md)
-- [第 35 章 多智能体研究助手实战](part07-multi-agent/ch35.md)
+- [第 31 章 多智能体系统架构](part07-multi-agent/ch31.md) — V2.2
+
+- [第 32 章 Supervisor 与 Worker 模式](part07-multi-agent/ch32.md) — V2.2
+
+- [第 33 章 Agent 通信与任务委派](part07-multi-agent/ch33.md) — V2.2
+
+- [第 34 章 并行执行与共享状态](part07-multi-agent/ch34.md) — V2.2
+
+- [第 35 章 多智能体研究助手实战](part07-multi-agent/ch35.md) — V2.2
+- **第 31～35 章综合实验：** [Multi-Agent CyberSec Research Lab](examples/multi_agent_lab/README.md)，实现流量、情报、知识 Worker 协作、Supervisor、消息幂等、有界并发与证据研判。
 
 ## 第 8 篇 高级 Agent 工程
 
@@ -101,3 +106,10 @@
 - 第 2–25 章的 V2.0 测试统计仅供历史参考；V2.1 已逐批扩充测试，准确用例数和运行状态以各批评审报告为准。
 - 第 14、21–25 章的真实 API 或框架示例尚未验证兼容性。
 - 第 26–50 章：初稿，待深度修订。
+
+
+## V2.2 多智能体系统修订进度
+
+- 第 31～35 章：完成首轮教程、技术图解、离线实验、34 项单元/集成测试及 CI 工作流；运行结果以 [GitHub Actions](https://github.com/kongbowoo/cybersec-agent/actions/workflows/ch31-35-tests.yml) 为准。
+- 变更位于独立分支 `docs/v2.2-multi-agent`，未覆盖 main；不自动合并。
+- 示例使用模拟遥测与教学情报，不调用真实 LLM、不执行网络扫描或防护策略变更。
