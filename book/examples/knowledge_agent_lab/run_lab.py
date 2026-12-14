@@ -64,8 +64,9 @@ def run(query: str = "DNS random subdomain query load") -> dict:
                     for row in fused]
         with sqlite3.connect(":memory:") as memory_db:
             init_memory(memory_db)
-            remember(memory_db, "lab-tenant", "last-query", query,
-                     "user query", 100, 200)
+            if query.strip():
+                remember(memory_db, "lab-tenant", "last-query", query,
+                         "user query", 100, 200)
             memory_snapshot = recall(memory_db, "lab-tenant", 150)
     return {
         "mode": "offline_simulation",
