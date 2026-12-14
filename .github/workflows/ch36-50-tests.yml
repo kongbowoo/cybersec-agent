@@ -42,3 +42,4 @@ jobs:
         run: python book/examples/production_lab/service.py
       - name: Run multi-agent demo
         run: python book/examples/multi_agent_lab/research.py
+
