@@ -7,8 +7,8 @@ def build_gateway():
     tools = {
         "traffic.read": lambda target: {"target": target, "pps": 1200, "baseline_pps": 100},
         "dns.read": lambda names, zone, whitelist=None: dns_rsl_features(names, zone, whitelist),
-        "ddos.read": lambda pps, baseline_pps, cpu_percent, drop_pps=0:
-            ddos_features(pps, baseline_pps, cpu_percent, drop_pps),
+        "ddos.read": lambda target, pps, baseline_pps, cpu_percent, drop_pps=0:
+            {"target": target, **ddos_features(pps, baseline_pps, cpu_percent, drop_pps)},
         "pcap.read": lambda rows: pcap_csv_summary(rows),
     }
     return ToolGateway(tools, {"192.0.2.10", "198.51.100.20"}, max_calls=10)
@@ -26,7 +26,7 @@ def run_demo():
          "zone": "example.org", "whitelist": {"www.example.org"}}))
     ddos = gateway.invoke(principal, ToolRequest(
         "req-3", "tenant-lab", "ddos.read",
-        {"pps": 1200, "baseline_pps": 100, "cpu_percent": 91, "drop_pps": 50}))
+        {"target": "192.0.2.10", "pps": 1200, "baseline_pps": 100, "cpu_percent": 91, "drop_pps": 50}))
     pcap = gateway.invoke(principal, ToolRequest(
         "req-4", "tenant-lab", "pcap.read",
         {"rows": [{"protocol": "TCP", "bytes": 60},
