@@ -9,6 +9,8 @@ async def run_research(target: str = "192.0.2.10") -> dict:
     traffic_task = TaskEnvelope("task-traffic", "research-001", target, "read_telemetry")
     intel_task = TaskEnvelope("task-intel", "research-001", target, "lookup_intel")
     knowledge_task = TaskEnvelope("task-knowledge", "research-001", target, "retrieve_knowledge")
+    for task in (traffic_task, intel_task, knowledge_task):
+        task.validate()
     traffic_agent, intel_agent, knowledge_agent = (
         TrafficAgent(), ThreatIntelligenceAgent(), KnowledgeAgent())
 
