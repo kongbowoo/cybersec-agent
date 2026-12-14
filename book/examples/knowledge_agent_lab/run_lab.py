@@ -1,16 +1,27 @@
 """Integrated offline CyberSec Knowledge Agent lab for chapters 26-30."""
 from pathlib import Path
+import importlib.util
 import sqlite3
-import sys
 
 EXAMPLES = Path(__file__).resolve().parents[1]
-if str(EXAMPLES) not in sys.path:
-    sys.path.insert(0, str(EXAMPLES))
 
-from ch26 import embed, cosine
-from ch27 import initialize, add, search
-from ch29 import hybrid_search
-from ch30 import initialize as init_memory, remember, recall
+def load_chapter_module(name: str, chapter: int):
+    module_path = EXAMPLES / f"ch{chapter}" / f"ch{chapter}.py"
+    spec = importlib.util.spec_from_file_location(name, module_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load chapter module: {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+ch26 = load_chapter_module("chapter26", 26)
+ch27 = load_chapter_module("chapter27", 27)
+ch29 = load_chapter_module("chapter29", 29)
+ch30 = load_chapter_module("chapter30", 30)
+embed = ch26.embed
+initialize, add, search = ch27.initialize, ch27.add, ch27.search
+hybrid_search = ch29.hybrid_search
+init_memory, remember, recall = ch30.initialize, ch30.remember, ch30.recall
 
 DOCS = [
     {"id": "dns-rsl", "protocol": "DNS",
