@@ -1,0 +1,44 @@
+name: Advanced Agent and CyberSec Labs (Chapters 36-50)
+
+on:
+  push:
+    branches:
+      - docs/v2.3-complete-50
+    paths:
+      - "book/part08-engineering/**"
+      - "book/part09-cybersecurity/**"
+      - "book/part10-production/**"
+      - "book/examples/production_lab/**"
+      - ".github/workflows/ch36-50-tests.yml"
+  pull_request:
+    paths:
+      - "book/part08-engineering/**"
+      - "book/part09-cybersecurity/**"
+      - "book/part10-production/**"
+      - "book/examples/production_lab/**"
+      - ".github/workflows/ch36-50-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chapter-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile all teaching labs
+        run: |
+          python -m py_compile book/examples/production_lab/*.py
+          python -m py_compile book/examples/multi_agent_lab/*.py
+      - name: Run graduation lab tests
+        run: python -m unittest discover -s book/examples/production_lab -p "test_*.py" -v
+      - name: Run multi-agent regression tests
+        run: python -m unittest discover -s book/examples/multi_agent_lab -p "test_*.py" -v
+      - name: Run graduation demo
+        run: python book/examples/production_lab/service.py
+      - name: Run multi-agent demo
+        run: python book/examples/multi_agent_lab/research.py
