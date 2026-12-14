@@ -1,6 +1,6 @@
 # AI Agent 开发实战：从 Python 基础到网络安全智能体
 
-中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～30 章已完成首轮 V2.1 静态评审与部分整改；变更位于 docs/v2.1-review 分支，尚未合并。测试待运行验证。默认使用模拟数据，不执行真实防护策略变更。
+中文 Markdown 实战教材，Python 3.11+，Mermaid 技术插图。第 1–50 章初稿已发布；V2.0 正在逐章升级，第 1～30 章已完成首轮 V2.1 静态评审与部分整改；第 26～30 章的 32 项 Python 3.11 CI 测试已全部通过；变更位于 docs/v2.1-review 分支，尚未合并。测试待运行验证。默认使用模拟数据，不执行真实防护策略变更。
 
 ## 第 1 篇 认识 AI Agent
 
@@ -92,7 +92,7 @@
 - 第 11～15 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part03-ch11-ch15-review.md)。测试待运行。
 - 第 16～20 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part04-ch16-ch20-review.md)。40 项章节测试及 3 项综合测试待运行。
 - 第 21～25 章：首轮整改已提交，[评审报告](reviews/part05-ch21-ch25-v2.1-review.md)，19 项测试待运行。
-- 第 26～30 章：首轮整改已提交，[评审报告](reviews/part06-ch26-ch30-v2.1-review.md)，32 项测试由 GitHub Actions 工作流验证。
+- 第 26～30 章：首轮整改已提交，[评审报告](reviews/part06-ch26-ch30-v2.1-review.md)，32 项测试已由 [GitHub Actions](https://github.com/kongbowoo/cybersec-agent/actions/runs/49225336945) 全部通过。
 - V2.1 变更位于独立分支 `docs/v2.1-review`，未覆盖 main 原稿。
 
 ## V2.0 修订进度
