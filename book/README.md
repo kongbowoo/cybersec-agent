@@ -98,6 +98,7 @@
 - 第 16～20 章：已完成首轮静态评审与部分整改；详见 [评审记录](reviews/part04-ch16-ch20-review.md)。40 项章节测试及 3 项综合测试待运行。
 - 第 21～25 章：首轮整改已提交，[评审报告](reviews/part05-ch21-ch25-v2.1-review.md)，19 项测试待运行。
 - 第 26～30 章：首轮整改已提交，[评审报告](reviews/part06-ch26-ch30-v2.1-review.md)，32 项测试已由 [GitHub Actions](https://github.com/kongbowoo/cybersec-agent/actions/runs/49225336945) 全部通过。
+- 第 31～35 章：V2.2 多智能体系统首轮修订，[评审报告](reviews/part07-ch31-ch35-v2.2-review.md)，34 项测试及端到端演示全部通过。
 - V2.1 变更位于独立分支 `docs/v2.1-review`，未覆盖 main 原稿。
 
 ## V2.0 修订进度
@@ -110,6 +111,6 @@
 
 ## V2.2 多智能体系统修订进度
 
-- 第 31～35 章：完成首轮教程、技术图解、离线实验、34 项单元/集成测试及 CI 工作流；运行结果以 [GitHub Actions](https://github.com/kongbowoo/cybersec-agent/actions/workflows/ch31-35-tests.yml) 为准。
+- 第 31～35 章：完成首轮教程、技术图解、离线实验、34 项单元/集成测试及 CI 工作流；[34 项测试和端到端演示全部通过](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227210610)。详见 [评审报告](reviews/part07-ch31-ch35-v2.2-review.md)。
 - 变更位于独立分支 `docs/v2.2-multi-agent`，未覆盖 main；不自动合并。
 - 示例使用模拟遥测与教学情报，不调用真实 LLM、不执行网络扫描或防护策略变更。
