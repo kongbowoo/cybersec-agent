@@ -1,0 +1,28 @@
+name: Multi-Agent Labs (Chapters 31-35)
+
+on:
+  push:
+    branches:
+      - docs/v2.2-multi-agent
+    paths:
+      - "book/part07-multi-agent/**"
+      - "book/examples/multi_agent_lab/**"
+      - ".github/workflows/ch31-35-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  multi-agent-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile examples
+        run: python -m py_compile book/examples/multi_agent_lab/*.py
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s book/examples/multi_agent_lab -p "test_*.py" -v
+      - name: Run offline research demo
+        run: python book/examples/multi_agent_lab/research.py
