@@ -2,6 +2,7 @@
 import asyncio
 from contracts import TaskEnvelope
 from workers import TrafficAgent, ThreatIntelligenceAgent, KnowledgeAgent
+from supervisor import Supervisor
 from parallel import run_bounded
 from analyst import analyze
 
@@ -11,17 +12,21 @@ async def run_research(target: str = "192.0.2.10") -> dict:
     knowledge_task = TaskEnvelope("task-knowledge", "research-001", target, "retrieve_knowledge")
     for task in (traffic_task, intel_task, knowledge_task):
         task.validate()
-    traffic_agent, intel_agent, knowledge_agent = (
-        TrafficAgent(), ThreatIntelligenceAgent(), KnowledgeAgent())
 
-    async def invoke(agent, task):
+    supervisor = Supervisor({
+        "traffic": TrafficAgent(),
+        "threat_intelligence": ThreatIntelligenceAgent(),
+        "knowledge": KnowledgeAgent(),
+    }, max_calls=3)
+
+    async def invoke(worker_name, task):
         await asyncio.sleep(0)
-        return {"result": agent.run(task)}
+        return {"result": supervisor.dispatch(worker_name, task)}
 
     parallel = await run_bounded({
-        "traffic": lambda: invoke(traffic_agent, traffic_task),
-        "threat_intelligence": lambda: invoke(intel_agent, intel_task),
-        "knowledge": lambda: invoke(knowledge_agent, knowledge_task),
+        "traffic": lambda: invoke("traffic", traffic_task),
+        "threat_intelligence": lambda: invoke("threat_intelligence", intel_task),
+        "knowledge": lambda: invoke("knowledge", knowledge_task),
     }, timeout_seconds=1, max_concurrency=3)
 
     results = [item["data"]["result"] for item in parallel.values()
@@ -31,6 +36,7 @@ async def run_research(target: str = "192.0.2.10") -> dict:
     report = analyze(evidence)
     return {"mode": "offline_simulation", "target": target,
             "worker_status": {name: item["status"] for name, item in parallel.items()},
+            "supervisor_calls": supervisor.calls,
             "report": report,
             "evidence": [{"id": item.evidence_id, "source": item.source,
                           "kind": item.kind, "data": item.data} for item in evidence],
