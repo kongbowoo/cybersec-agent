@@ -4,7 +4,7 @@
 - 分支：`docs/v2.2-multi-agent`；基于 `docs/v2.1-review`，未修改 main。
 - 目标读者：Python 基础一般的开发者。
 - 环境：Python 3.11+，仅使用标准库。
-- 验证状态：已提交 34 项自动化测试与 GitHub Actions；待实际运行后更新通过状态。
+- 验证状态：GitHub Actions 已在 Python 3.11 上完成编译、34 项测试和离线端到端演示，全部通过。
 
 ## 一、总体评审结论
 
@@ -68,7 +68,7 @@ book/examples/multi_agent_lab/
 | 端到端研究流程 | 4 |
 | **合计** | **34** |
 
-测试数量不代表测试通过。工作流 `.github/workflows/ch31-35-tests.yml` 将在 Python 3.11 环境执行语法编译、34 项单元/集成测试和离线研究演示。
+GitHub Actions 实际运行结果：34 项测试全部通过，语法编译通过，离线研究演示成功。[查看 CI 运行记录](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227210610)。工作流：`.github/workflows/ch31-35-tests.yml`。
 
 ## 五、已知限制与安全边界
 
@@ -98,4 +98,4 @@ python -m unittest discover -s book/examples/multi_agent_lab -p "test_*.py" -v
 3. 人工复核所有练习答案、术语一致性和链接。
 4. 后续接入真实模型时，保持任务契约和权限控制不变，并新增 API Mock、费用预算、提示词注入、工具越权与故障注入测试。
 
-**结论：** 第 31～35 章正文、实验代码、34 项测试和 CI 工作流已提交到独立分支。自动化验收状态待 GitHub Actions 实际运行确认；生产级多 Agent 服务仍属于后续研发阶段。
+**结论：** 第 31～35 章正文、实验代码、34 项测试和 CI 工作流已提交到独立分支，Python 3.11 自动化验收全部通过。Mermaid 页面渲染人工检查、真实模型接入及生产级安全验证仍属于后续工作。
