@@ -7,6 +7,7 @@ class ResearchTests(unittest.IsolatedAsyncioTestCase):
         result = await run_research()
         self.assertEqual(result["mode"], "offline_simulation")
         self.assertEqual(len(result["evidence"]), 3)
+        self.assertEqual(result["supervisor_calls"], 3)
         self.assertEqual(result["report"]["status"], "review")
     async def test_worker_roles_all_return(self):
         result = await run_research()
