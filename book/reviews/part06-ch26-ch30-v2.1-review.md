@@ -3,7 +3,7 @@
 - 范围：第 26～30 章 Markdown、五组独立示例、单元测试及跨章节综合实验。
 - 分支：`docs/v2.1-review`；未修改 main。
 - 读者：Python 基础一般的开发者。
-- 验证状态：完成静态审阅、代码与文档同步、CI 工作流提交；等待 GitHub Actions 实际运行结果。
+- 验证状态：GitHub Actions 已在 Python 3.11 上完成语法编译及全部 32 项单元/集成测试，结果通过。
 
 ## 一、总体结论
 
@@ -36,7 +36,7 @@
 | 综合实验 | 4 |
 | **合计** | **32** |
 
-测试源码已提交；不得将测试数量表述为通过数量。GitHub Actions 工作流：`.github/workflows/ch26-30-tests.yml`，使用 Python 3.11 执行 py_compile 和 unittest。
+测试源码已提交。GitHub Actions 在 Python 3.11 上运行 32 项测试全部通过（第 26 章 6 项、第 27 章 5 项、第 28 章 5 项、第 29 章 6 项、第 30 章 6 项、综合实验 4 项）。[查看 CI 运行记录](https://github.com/kongbowoo/cybersec-agent/actions/runs/49225336945)。工作流：`.github/workflows/ch26-30-tests.yml`，使用 Python 3.11 执行 py_compile 和 unittest。
 
 ## 四、综合实验
 
@@ -71,7 +71,7 @@ python -m unittest -v test_run_lab
 
 ## 六、待验收事项
 
-1. 等待 `.github/workflows/ch26-30-tests.yml` 执行并检查日志。
+1. 已完成：`.github/workflows/ch26-30-tests.yml` 的 Python 3.11 CI 全部通过。
 2. 如测试失败，修复后重新触发并记录结果。
 3. 检查 Mermaid 图在 GitHub 页面上的渲染。
 4. 后续生产化版本再接入真实 Embedding、Qdrant/pgvector 和 LLM，并建立带标注的 Recall@K、MRR、nDCG 评测集。
