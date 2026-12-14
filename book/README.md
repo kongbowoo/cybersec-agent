@@ -111,6 +111,6 @@
 
 ## V2.2 多智能体系统修订进度
 
-- 第 31～35 章：完成首轮教程、技术图解、离线实验、34 项单元/集成测试及 CI 工作流；[34 项测试和端到端演示全部通过](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227210610)。详见 [评审报告](reviews/part07-ch31-ch35-v2.2-review.md)。
+- 第 31～35 章：完成首轮教程、技术图解、离线实验、34 项单元/集成测试及 CI 工作流；[34 项测试和端到端演示全部通过](https://github.com/kongbowoo/cybersec-agent/actions/runs/49227417631)。详见 [评审报告](reviews/part07-ch31-ch35-v2.2-review.md)。
 - 变更位于独立分支 `docs/v2.2-multi-agent`，未覆盖 main；不自动合并。
 - 示例使用模拟遥测与教学情报，不调用真实 LLM、不执行网络扫描或防护策略变更。
