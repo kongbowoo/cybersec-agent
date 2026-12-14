@@ -12,24 +12,18 @@ async def run_research(target: str = "192.0.2.10") -> dict:
     traffic_agent, intel_agent, knowledge_agent = (
         TrafficAgent(), ThreatIntelligenceAgent(), KnowledgeAgent())
 
-    async def traffic_job():
+    async def invoke(agent, task):
         await asyncio.sleep(0)
-        return traffic_agent.run(traffic_task).__dict__
-
-    async def intel_job():
-        await asyncio.sleep(0)
-        return intel_agent.run(intel_task).__dict__
-
-    async def knowledge_job():
-        await asyncio.sleep(0)
-        return knowledge_agent.run(knowledge_task).__dict__
+        return {"result": agent.run(task)}
 
     parallel = await run_bounded({
-        "traffic": traffic_job, "threat_intelligence": intel_job,
-        "knowledge": knowledge_job}, timeout_seconds=1, max_concurrency=3)
+        "traffic": lambda: invoke(traffic_agent, traffic_task),
+        "threat_intelligence": lambda: invoke(intel_agent, intel_task),
+        "knowledge": lambda: invoke(knowledge_agent, knowledge_task),
+    }, timeout_seconds=1, max_concurrency=3)
 
-    results = [traffic_agent.run(traffic_task), intel_agent.run(intel_task),
-               knowledge_agent.run(knowledge_task)]
+    results = [item["data"]["result"] for item in parallel.values()
+               if item["status"] == "ok"]
     evidence = [item for result in results if result.status == "ok"
                 for item in result.evidence]
     report = analyze(evidence)
