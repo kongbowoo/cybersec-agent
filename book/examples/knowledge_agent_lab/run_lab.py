@@ -37,7 +37,7 @@ def run(query: str = "DNS random subdomain query load") -> dict:
             add(db, "lab-tenant", doc["id"], doc["protocol"],
                 dense(doc["text"], vocabulary), doc["source"])
         query_vector = dense(query, vocabulary)
-        semantic = search(db, "lab-tenant", "DNS", query_vector, k=3)
+        semantic = search(db, "lab-tenant", "DNS", query_vector, k=3) if embed(query) else []
         query_terms = set(embed(query))
         keyword = sorted(
             (doc for doc in DOCS if doc["protocol"] == "DNS"),
