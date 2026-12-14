@@ -1,0 +1,39 @@
+name: RAG and Memory Labs (Chapters 26-30)
+
+on:
+  push:
+    branches:
+      - docs/v2.1-review
+    paths:
+      - "book/part06-rag-memory/**"
+      - "book/examples/ch26/**"
+      - "book/examples/ch27/**"
+      - "book/examples/ch28/**"
+      - "book/examples/ch29/**"
+      - "book/examples/ch30/**"
+      - "book/examples/knowledge_agent_lab/**"
+      - ".github/workflows/ch26-30-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  standard-library-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile chapter examples
+        run: |
+          python -m py_compile book/examples/ch{26,27,28,29,30}/ch*.py
+          python -m py_compile book/examples/knowledge_agent_lab/*.py
+      - name: Run chapter unit tests
+        run: |
+          for chapter in 26 27 28 29 30; do
+            python -m unittest discover -s "book/examples/ch${chapter}" -p "test_*.py" -v
+          done
+      - name: Run integrated Knowledge Agent lab tests
+        run: |
+          python -m unittest discover -s book/examples/knowledge_agent_lab -p "test_*.py" -v
