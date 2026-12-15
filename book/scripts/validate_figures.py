@@ -105,6 +105,9 @@ def main() -> int:
             root = ET.parse(path).getroot()
             # Set inherited font on the root; CairoSVG handles this more consistently than CSS-only selectors.
             root.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
+            for style in root.iter(SVG_NS + "style"):
+                css = style.text or ""
+                style.text = re.sub(r"font-family\s*:\s*Noto Sans SC", "font-family:Noto Sans CJK SC,Noto Sans SC", css)
             png_path = OUTPUT / path.relative_to(FIGURES).with_suffix(".png")
             png_path.parent.mkdir(parents=True, exist_ok=True)
             png_bytes = cairosvg.svg2png(bytestring=ET.tostring(root, encoding="utf-8"),
