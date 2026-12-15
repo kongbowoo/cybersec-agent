@@ -49,6 +49,10 @@ def main() -> int:
                 raise ValueError("missing viewBox")
             if root.find(SVG_NS + "title") is None:
                 raise ValueError("missing accessible <title>")
+            # Make CJK font fallback deterministic in the raster preview environment.
+            for element in root.iter():
+                if element.tag == SVG_NS + "text":
+                    element.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
             for element in root.iter():
                 local = element.tag.rsplit("}", 1)[-1].lower()
                 if local in {"script", "foreignobject", "iframe", "image"}:
@@ -61,7 +65,8 @@ def main() -> int:
                         raise ValueError(f"external CSS URL: {value}")
             target = OUTPUT / rel.with_suffix(".png")
             target.parent.mkdir(parents=True, exist_ok=True)
-            cairosvg.svg2png(url=str(path), write_to=str(target), output_width=1200)
+            render_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            cairosvg.svg2png(bytestring=render_bytes, write_to=str(target), output_width=1200)
             if not target.exists() or target.stat().st_size < 500:
                 raise ValueError("rendered PNG is missing or unexpectedly small")
             rendered += 1
