@@ -113,9 +113,13 @@ def split_overview(path: Path) -> int:
     chapter_num = chapter.group(1) if chapter else "00"
     created = 0
     for index, (group, (min_y, max_y)) in enumerate(groups, start=1):
-        trans = group.get("transform", "")
-        match = re.search(r"translate\(\s*0(?:[, ]+)\s*(-?\d+(?:\.\d+)?)\s*\)", trans)
-        original_y = float(match.group(1)) if match else 0.0
+        # Older diagrams contain many nested translate(0, y) wrappers.
+        # Sum every vertical translation in the subtree; using only the outer
+        # group offset moves the actual artwork outside the generated viewBox.
+        original_y = 0.0
+        for node in group.iter():
+            for match in re.finditer(r"translate\(\s*0(?:[, ]+)\s*(-?\d+(?:\.\d+)?)\s*\)", node.get("transform", "")):
+                original_y += float(match.group(1))
         shift = 40.0 - (min_y + original_y)
         height = max(160, int(max_y - min_y + 80))
         out_root = ET.Element(tag("svg"), {
