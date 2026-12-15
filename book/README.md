@@ -139,3 +139,13 @@
 - 综合代码：[production_lab](examples/production_lab/README.md)；CI：[ch36-50-tests.yml](../.github/workflows/ch36-50-tests.yml)，[55 项测试全部通过](https://github.com/kongbowoo/cybersec-agent/actions/runs/49246785963)；评审：[V2.3 评审报告](reviews/part08-10-ch36-ch50-v2.3-review.md)。
 - 开发分支：`docs/v2.3-complete-50`。此分支包含第 36～50 章补充修订和实验，不自动覆盖 main。
 - 本轮实验为离线合成数据；真实 LLM、真实情报源、生产部署和防护控制仍需在授权环境独立集成与验收。
+
+
+## 全书 SVG 矢量插图
+
+- 50 章均已加入 SVG 技术图解引用；当前资源目录包含 61 幅独立 SVG。
+- 设计规范：[SVG DESIGN GUIDE](assets/DESIGN-GUIDE.md)。
+- 自动化校验与 PNG 渲染：[validate_figures.py](scripts/validate_figures.py)。
+- CI 工作流：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。
+- CI 对每幅 SVG 执行 XML 解析、危险/外部资源元素检查、CairoSVG PNG 光栅渲染；同时检查 50 章 Markdown 的 SVG 引用路径，并确保不残留 Mermaid 代码块。
+- 渲染预览以 GitHub Actions Artifact 形式提供。自动化渲染通过代表 XML 与渲染器能够处理文件，不替代人工审查图形布局、技术语义与不同字体环境下的视觉效果。
