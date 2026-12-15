@@ -21,32 +21,34 @@ def visible_text(node: ET.Element) -> str:
 
 def is_chrome(value: str) -> bool:
     s = re.sub(r"\s+", " ", value).strip()
-    return bool(re.match(r"^(第\s*\d+\s*章|图\s*\d+\s*[-－.]?\s*\d*|图解\s*\d+|Technical illustration|SVG\s*1\.1|可缩放矢量图)", s, re.I))
+    return bool(re.match(r"^(第\s*\d+\s*章|图\s*\d+\s*[-－.]?\s*\d*|图解\s*\d+|Technical illustration|SVG\s*1\.1|可缩放矢量图|(?:STAGE|PHASE|STEP|MODULE)\s*\d+)$", s, re.I))
 
 def remove_number_badges(root: ET.Element) -> int:
+    """Remove decorative white numeric badges, not semantic values in normal text."""
     removed = 0
     for parent in list(root.iter()):
-        children = list(parent)
-        for child in children:
-            if child.tag != tag("circle") or child.get("fill", "").lower() not in {"#183b56", "#183b56ff"}:
+        for child in list(parent):
+            if child.tag != tag("text") or not visible_text(child).isdigit():
                 continue
-            for sibling in children:
-                if sibling.tag == tag("text") and visible_text(sibling).isdigit() and sibling.get("fill", "").lower() in {"#fff", "#ffffff", "white"}:
-                    if child in list(parent):
-                        parent.remove(child)
-                    if sibling in list(parent):
-                        parent.remove(sibling)
-                    removed += 1
-                    break
+            if child.get("fill", "").lower() not in {"#fff", "#ffffff", "white"}:
+                continue
+            parent.remove(child)
+            removed += 1
     return removed
 
 def sanitize(root: ET.Element) -> int:
     removed = 0
     for parent in list(root.iter()):
         for child in list(parent):
-            if child.tag == tag("text") and (is_chrome(visible_text(child)) or (parent is root and float(child.get("y", "9999")) <= 100)):
-                parent.remove(child)
-                removed += 1
+            if child.tag == tag("text"):
+                value = visible_text(child)
+                try:
+                    large_top_heading = float(child.get("font-size", "0").replace("px", "")) >= 24 and float(child.get("y", "9999")) <= 80
+                except ValueError:
+                    large_top_heading = False
+                if is_chrome(value) or large_top_heading:
+                    parent.remove(child)
+                    removed += 1
     removed += remove_number_badges(root)
     title = root.find(tag("title"))
     if title is None:
