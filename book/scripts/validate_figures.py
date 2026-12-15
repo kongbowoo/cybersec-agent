@@ -31,6 +31,15 @@ def validate_xml(path: Path) -> dict:
         raise ValueError("viewBox must be x y width height with positive dimensions")
     if not any(el.tag == SVG_NS + "title" and (el.text or "").strip() for el in root):
         raise ValueError("missing non-empty root <title>")
+    visible_labels = [el for el in root.iter() if el.tag == SVG_NS + "text" and "".join(el.itertext()).strip()]
+    if not visible_labels:
+        raise ValueError("diagram has no visible text labels")
+    drawable_count = sum(1 for el in root.iter() if el.tag in {
+        SVG_NS + "rect", SVG_NS + "path", SVG_NS + "line", SVG_NS + "polygon",
+        SVG_NS + "polyline", SVG_NS + "circle", SVG_NS + "ellipse"
+    })
+    if drawable_count < 2:
+        raise ValueError("diagram has too few drawable elements")
     for el in root.iter():
         if el.tag != SVG_NS + "text":
             continue
