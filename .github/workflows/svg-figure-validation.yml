@@ -11,6 +11,8 @@ on:
     paths:
       - "book/assets/figures/**"
       - "book/scripts/validate_figures.py"
+      - "book/part*/ch*.md"
+      - "book/assets/DESIGN-GUIDE.md"
       - ".github/workflows/svg-figure-validation.yml"
   pull_request:
     paths:
@@ -43,6 +45,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: svg-render-previews
-          path: artifacts/svg-render/
+          path: |
+            artifacts/svg-render/
+            artifacts/svg-validation.json
           if-no-files-found: error
           retention-days: 14
