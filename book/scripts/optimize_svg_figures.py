@@ -133,14 +133,17 @@ def split_overview(path: Path) -> int:
 def update_markdown(chapter: Path, image_paths: list[str]) -> bool:
     text = chapter.read_text(encoding="utf-8")
     relative = [Path(os.path.relpath(p, chapter.parent)).as_posix() for p in image_paths]
-    # Existing main image is retained as the first standalone diagram.
-    original = re.search(r"!\[[^\]]*\]\(([^)]*fig-ch\d+-overview\.svg)\)", text)
+    number_match = re.search(r"ch(\\d+)", chapter.stem)
+    if not number_match:
+        return False
+    number = number_match.group(1)
+    pattern = re.compile(r"(?:!\\[[^\\]]*\\]\\([^)]*fig-ch" + number + r"-overview(?:-\\d+)?\\.svg\\)\\s*)+")
+    original = pattern.search(text)
     if not original:
         return False
-    first = f"![独立技术图解]({relative[0]})"
-    replacement = first
+    replacement = f"![独立技术图解]({relative[0]})"
     for p in relative[1:]:
-        replacement += f"\n\n![独立技术图解]({p})"
+        replacement += f"\\n\\n![独立技术图解]({p})"
     updated = text[:original.start()] + replacement + text[original.end():]
     if updated != text:
         chapter.write_text(updated, encoding="utf-8")
