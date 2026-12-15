@@ -3,6 +3,7 @@
 # Trigger CI normalization run for the complete 50-chapter illustration set.
 from __future__ import annotations
 import copy
+import os
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -129,7 +130,7 @@ def split_overview(path: Path) -> int:
 
 def update_markdown(chapter: Path, image_paths: list[str]) -> bool:
     text = chapter.read_text(encoding="utf-8")
-    relative = [Path(p).relative_to(chapter.parent).as_posix() for p in image_paths]
+    relative = [Path(os.path.relpath(p, chapter.parent)).as_posix() for p in image_paths]
     # Existing main image is retained as the first standalone diagram.
     original = re.search(r"!\[[^\]]*\]\(([^)]*fig-ch\d+-overview\.svg)\)", text)
     if not original:
