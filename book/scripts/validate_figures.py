@@ -108,7 +108,7 @@ def main() -> int:
              f"<h1>SVG render review · {len(results)}/{len(files)} rendered</h1><main>"]
     for item in results:
         png = (ROOT / item["rendered_png"]).relative_to(OUTPUT).as_posix()
-        src = Path(item["path"]).relative_to(ROOT).as_posix()
+        src = Path(item["path"]).as_posix()
         index.append(f"<section class='card'><h3>{src}</h3><img src='{png}' alt='Rendered SVG preview'><p><a href='../../{src}'>SVG source</a><a href='{png}'>PNG preview</a></p></section>")
     index.append("</main>")
     (OUTPUT / "index.html").write_text("\n".join(index), encoding="utf-8")
