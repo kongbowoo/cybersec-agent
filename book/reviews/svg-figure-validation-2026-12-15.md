@@ -2,7 +2,7 @@
 
 - 日期：2026-12-15
 - 分支：`docs/v2.3-complete-50`
-- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49484137444)
+- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49485626624)
 - 运行结论：成功（GitHub Actions）
 - Python：3.11
 - SVG 渲染器：CairoSVG
@@ -47,10 +47,10 @@ XML validation, Markdown reference checks and CairoSVG raster rendering passed.
 
 ## 渲染预览
 
-GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49484137444/artifacts/16853515531)
+GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49485626624/artifacts/16852972303)
 
 包含 144 个 PNG、HTML 图库索引和 JSON 校验报告。
 
 ## 验收边界
 
-本次已完成全书 SVG 的独立化处理、可见标题/图号清理、XML 检查和实际光栅化；第 1、2 章还进行了针对性的视觉重绘。自动渲染通过不等于 144 幅图均已完成人工出版级视觉和技术语义终审。此次对重点图进行了结构性重绘，对 1～50 章 detail 图中的装饰性阶段编号进行了清理；仍需逐图复核剩余 overview 图的连线拓扑、语义和版面。后续仍应逐图检查复杂箭头交叉、文字密度、节点间距、长中文标签及正文语义一致性。不能将自动化校验结果表述为全书每张图均已人工审美验收。
+本次已完成全书 SVG 的独立化处理、可见标题/图号清理、XML 检查和实际光栅化；第 1～3 章、第 31 章、第 36～45 章及第 46、47、50 章的重点流程图进行了针对性重绘或布局修正；第 6、11、12、18 章等图的 CJK 字体回退已统一修复。人工视觉抽查覆盖 Agent 工具调用、多智能体协作、Harness、信任边界、PCAP、DNS RSL、DDoS、威胁情报和性能验收等图。自动渲染通过不等于 144 幅图均已完成人工出版级视觉和技术语义终审。此次对重点图进行了结构性重绘，对 1～50 章 detail 图中的装饰性阶段编号进行了清理；仍需逐图复核剩余 overview 图的连线拓扑、语义和版面。后续仍应对 144 幅图逐图检查复杂箭头交叉、文字密度、节点间距、长中文标签及正文语义一致性，尤其是早期章节的 overview 辅助图。不能将自动化校验结果表述为全书每张图均已人工审美验收。
