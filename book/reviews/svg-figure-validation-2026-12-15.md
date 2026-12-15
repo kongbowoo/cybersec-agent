@@ -1,9 +1,9 @@
-# 全书 SVG 插图 XML 与实际渲染验收报告
+# 全书 SVG 独立性、XML 与实际渲染验收报告
 
 - 日期：2026-12-15
 - 分支：`docs/v2.3-complete-50`
-- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49478836909)
-- 运行结论：成功（GitHub Actions）
+- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49482279474)
+- 运行结论：<badge>success</badge> GitHub Actions
 - Python：3.11
 - SVG 渲染器：CairoSVG
 - CJK 字体：Noto Sans CJK SC
@@ -13,41 +13,44 @@
 | 项目 | 结果 |
 |---|---:|
 | Markdown 章节 | 50 |
-| Markdown SVG 引用 | 111 |
-| SVG 源文件 | 111 |
-| XML 与结构检查通过 | 111 |
-| CairoSVG 实际光栅化成功 | 111 |
+| Markdown SVG 引用 | 145 |
+| 独立 SVG 源文件 | 144 |
+| 拆分出的独立图文件 | 32 |
+| XML 与结构检查通过 | 144 |
+| CairoSVG 实际光栅化成功 | 144 |
 | 自动检查错误 | 0 |
-| 渲染预览 | 111 PNG |
+| PNG 渲染预览 | 144 |
 
-工作流日志确认：
+GitHub Actions 日志：
 
 ```text
-Chapters: 50 | SVG refs: 111 | SVG files: 111 | rendered: 111 | errors: 0
+Chapters: 50 | SVG refs: 145 | SVG files: 144 | rendered: 144 | errors: 0
 XML validation, Markdown reference checks and CairoSVG raster rendering passed.
 ```
 
+## 本次修改
+
+1. 将原先纵向拼接多个流程图的 overview SVG 拆成独立文件；每个文件有自己的 `viewBox`、背景、defs、标题元数据和描述元数据。
+2. 清理 SVG 画布中可见的章节标题、图号、图解序号、页眉/页脚式文字；无障碍用途的 `<title>`/`<desc>` 作为元数据保留，不绘制到画布。
+3. 删除装饰性数字徽标；协议字段、阈值、端口和有技术语义的数据值不按装饰编号处理。
+4. 将章节图注放回 Markdown，图像文件本身保持可独立引用。
+5. 重绘第 1 章反馈闭环、决策范式、实验决策流程；重绘第 2 章 Agent 工具调用时序。
+6. 添加统一的 SVG 设计规范和自动化拆图/清理脚本。
+
 ## 检查内容
 
-1. XML 文件可解析，根节点为 SVG namespace。
-2. `viewBox` 存在且宽高有效。
-3. 存在非空 `<title>`。
-4. SVG ID 不重复。
-5. 不允许脚本、foreignObject、iframe、image 等活动或外部嵌入元素。
-6. 不允许外部 href/src 或外部 CSS URL。
-7. 50 章 Markdown 均有 SVG 引用，引用目标存在且位于 figures 目录。
-8. CairoSVG 对 111 个 SVG 全部输出 PNG，检查 PNG 文件头与大小。
-9. 生成 HTML 图库索引，便于人工逐图查看。
+- XML 可解析，SVG 根元素和 `viewBox` 有效。
+- SVG ID 唯一，无脚本、foreignObject、iframe、外部图片和外部资源引用。
+- 50 章 Markdown 的 SVG 引用路径有效。
+- 144 个 SVG 全部由 CairoSVG 输出有效 PNG。
+- 生成 HTML 图库索引，便于浏览和人工视觉审阅。
 
-## 渲染预览下载
+## 渲染预览
 
-GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49478836909/artifacts/16849019423)
+GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49482279474/artifacts/16851163947)
 
-Artifact 包含：
-- 111 个 PNG 光栅预览；
-- `index.html` 人工审阅图库；
-- `svg-validation.json` 完整校验清单。
+包含 144 个 PNG、HTML 图库索引和 JSON 校验报告。
 
-## 结果边界
+## 验收边界
 
-本报告证明 111 个 SVG 均通过 XML/结构检查，并被 CairoSVG 成功光栅化；同时 50 章的 Markdown SVG 引用均可解析。它不等于已经对所有图逐一完成人工的技术语义、中文断行、节点重叠、打印效果和跨浏览器视觉审查。建议利用 Artifact 中的 HTML 图库进行人工抽查，尤其关注长中文标签、窄屏缩放和时序/网络拓扑的箭头方向。
+本次已完成全书 SVG 的独立化处理、可见标题/图号清理、XML 检查和实际光栅化；第 1、2 章还进行了针对性的视觉重绘。自动渲染通过不等于 144 幅图均已完成人工出版级视觉和技术语义终审。后续仍应逐图检查复杂箭头交叉、文字密度、节点间距、长中文标签及正文语义一致性。不能将自动化校验结果表述为全书每张图均已人工审美验收。
