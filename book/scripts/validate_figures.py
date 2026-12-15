@@ -85,10 +85,8 @@ def main() -> int:
         try:
             item = validate_xml(path)
             root = ET.parse(path).getroot()
-            # Explicit CJK font fallback for reproducible CI raster previews.
-            for element in root.iter():
-                if element.tag == SVG_NS + "text":
-                    element.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
+            # Set inherited font on the root; CairoSVG handles this more consistently than CSS-only selectors.
+            root.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
             png_path = OUTPUT / path.relative_to(FIGURES).with_suffix(".png")
             png_path.parent.mkdir(parents=True, exist_ok=True)
             png_bytes = cairosvg.svg2png(bytestring=ET.tostring(root, encoding="utf-8"),
