@@ -1,11 +1,6 @@
 name: Optimize Book SVG Figures
 
 on:
-  push:
-    branches:
-      - docs/v2.3-complete-50
-    paths:
-      - "book/scripts/optimize_svg_figures.py"
   workflow_dispatch:
 
 permissions:
@@ -23,14 +18,3 @@ jobs:
           python-version: "3.11"
       - name: Split composite diagrams and remove visible titles
         run: python book/scripts/optimize_svg_figures.py
-      - name: Commit optimized standalone figures
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add book/assets/figures book/part*/ch*.md
-          if ! git diff --cached --quiet; then
-            git commit -m "design: split and normalize standalone SVG figures"
-            git push origin docs/v2.3-complete-50
-          else
-            echo "No SVG changes required."
-          fi
