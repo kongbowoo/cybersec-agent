@@ -3,7 +3,7 @@
 - 日期：2026-12-15
 - 分支：`docs/v2.3-complete-50`
 - 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49482279474)
-- 运行结论：<badge>success</badge> GitHub Actions
+- 运行结论：成功（GitHub Actions）
 - Python：3.11
 - SVG 渲染器：CairoSVG
 - CJK 字体：Noto Sans CJK SC
