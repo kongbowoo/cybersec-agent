@@ -157,5 +157,5 @@
 - 设计规范：[SVG DESIGN GUIDE](assets/DESIGN-GUIDE.md)。
 - 自动校验器：[validate_figures.py](scripts/validate_figures.py)。
 - 校验内容：SVG XML 解析、根元素与 viewBox、title、重复 ID、外部资源限制、Markdown 引用完整性，以及 CairoSVG PNG 实际光栅化。
-- GitHub Actions：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。成功运行后会上传全部 PNG 预览、HTML 图库索引和 JSON 校验报告，供逐图人工检查。
+- GitHub Actions：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。2026-12-15 已通过：50 章、111 个 SVG 引用、111 个 SVG 文件全部完成 XML 检查和 CairoSVG 光栅化，错误为 0。详见 [验收报告](reviews/svg-figure-validation-2026-12-15.md)；[下载 PNG 预览与 HTML 图库 Artifact](https://github.com/kongbowoo/cybersec-agent/actions/runs/49478836909/artifacts/16849019423)。
 - 说明：自动渲染证明 SVG 可被渲染器解析，不代表每一幅图的技术语义和排版已经完成出版级人工验收。
