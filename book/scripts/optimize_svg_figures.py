@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FIGURES = ROOT / "assets" / "figures"
+FIGURES = ROOT / "book" / "assets" / "figures"
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 
@@ -153,9 +153,9 @@ def main() -> None:
         chapter_file = next(iter((ROOT / "part01-agent-basics").glob("ch01.md")), None) if False else None
         chapter_dir = overview.parent.name
         number = re.search(r"ch(\d+)", chapter_dir).group(1)
-        candidates = list((ROOT).glob(f"part*/ch{int(number):02d}.md"))
+        candidates = list((ROOT / "book").glob(f"part*/ch{int(number):02d}.md"))
         if not candidates:
-            candidates = list((ROOT).glob(f"part*/ch{int(number)}.md"))
+            candidates = list((ROOT / "book").glob(f"part*/ch{int(number)}.md"))
         if candidates:
             new_paths = [overview] + sorted(overview.parent.glob(overview.stem.replace("-overview", "-overview-") + "*.svg"))
             if update_markdown(candidates[0], new_paths):
