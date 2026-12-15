@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Split composite chapter SVGs into standalone figures and remove visible figure chrome."""
+# Trigger CI normalization run for the complete 50-chapter illustration set.
 from __future__ import annotations
 import copy
 import re
