@@ -41,7 +41,7 @@ def sanitize(root: ET.Element) -> int:
     removed = 0
     for parent in list(root.iter()):
         for child in list(parent):
-            if child.tag == tag("text") and is_chrome(visible_text(child)):
+            if child.tag == tag("text") and (is_chrome(visible_text(child)) or (parent is root and float(child.get("y", "9999")) <= 100)):
                 parent.remove(child)
                 removed += 1
     removed += remove_number_badges(root)
