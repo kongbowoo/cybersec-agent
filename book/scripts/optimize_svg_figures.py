@@ -38,6 +38,13 @@ def remove_number_badges(root: ET.Element) -> int:
 
 def sanitize(root: ET.Element) -> int:
     removed = 0
+    root.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
+    for style in root.iter(tag("style")):
+        css = style.text or ""
+        normalized = re.sub(r"font-family\\s*:\\s*Noto Sans SC", "font-family:Noto Sans CJK SC,Noto Sans SC", css)
+        if normalized != css:
+            style.text = normalized
+            removed += 1
     for parent in list(root.iter()):
         for child in list(parent):
             if child.tag == tag("text"):
