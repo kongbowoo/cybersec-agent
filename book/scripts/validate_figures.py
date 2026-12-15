@@ -24,6 +24,20 @@ def main() -> int:
         return 2
 
     rendered = 0
+    chapters = sorted((ROOT / "book").glob("part*/ch*.md"))
+    markdown_errors = []
+    for chapter in chapters:
+        source = chapter.read_text(encoding="utf-8")
+        if "```mermaid" in source:
+            markdown_errors.append(f"{chapter.relative_to(ROOT)}: Mermaid block remains")
+        refs = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", source)
+        if not refs:
+            markdown_errors.append(f"{chapter.relative_to(ROOT)}: no SVG image reference")
+        for ref in refs:
+            target = (chapter.parent / ref).resolve()
+            if not target.is_file() or FIGURES.resolve() not in target.parents:
+                markdown_errors.append(f"{chapter.relative_to(ROOT)}: missing or out-of-scope SVG reference {ref}")
+
     for path in files:
         rel = path.relative_to(ROOT)
         try:
@@ -54,7 +68,9 @@ def main() -> int:
         except Exception as exc:
             errors.append(f"{rel}: {exc}")
 
-    print(f"SVG files: {len(files)}; rendered PNGs: {rendered}")
+    print(f"Chapters: {len(chapters)}; SVG files: {len(files)}; rendered PNGs: {rendered}")
+    if markdown_errors:
+        errors.extend(markdown_errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
