@@ -42,6 +42,7 @@ jobs:
           git add book/assets/figures book/part*/ch*.md
           if ! git diff --cached --quiet; then
             git commit -m "design: split and normalize standalone SVG figures"
+            git pull --rebase origin docs/v2.3-complete-50
             git push origin docs/v2.3-complete-50
           fi
       - name: Install CJK fonts and SVG renderer
