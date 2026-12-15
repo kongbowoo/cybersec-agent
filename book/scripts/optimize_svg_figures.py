@@ -32,8 +32,10 @@ def remove_number_badges(root: ET.Element) -> int:
                 continue
             for sibling in children:
                 if sibling.tag == tag("text") and visible_text(sibling).isdigit() and sibling.get("fill", "").lower() in {"#fff", "#ffffff", "white"}:
-                    parent.remove(child)
-                    parent.remove(sibling)
+                    if child in list(parent):
+                        parent.remove(child)
+                    if sibling in list(parent):
+                        parent.remove(sibling)
                     removed += 1
                     break
     return removed
