@@ -149,3 +149,13 @@
 - CI 工作流：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。
 - CI 对每幅 SVG 执行 XML 解析、危险/外部资源元素检查、CairoSVG PNG 光栅渲染；同时检查 50 章 Markdown 的 SVG 引用路径，并确保不残留 Mermaid 代码块。[最终运行 49459407840 全部通过：50 章、61 SVG、61 PNG](https://github.com/kongbowoo/cybersec-agent/actions/runs/49459407840)。
 - 渲染预览以 GitHub Actions Artifact（`svg-render-previews`，ID `16842103266`）形式提供。已抽查第 1 章与第 36 章 PNG；CJK 字体和画布裁切问题已修正。早期自动布局图仍需逐图审校连线拓扑，自动化渲染通过不替代出版级人工终审。
+
+
+## SVG 插图索引与质量验收
+
+- 全书 50 章均提供 SVG 主图，并新增每章补充技术图解；第 36～50 章还保留了架构、时序或安全边界专项图。
+- 设计规范：[SVG DESIGN GUIDE](assets/DESIGN-GUIDE.md)。
+- 自动校验器：[validate_figures.py](scripts/validate_figures.py)。
+- 校验内容：SVG XML 解析、根元素与 viewBox、title、重复 ID、外部资源限制、Markdown 引用完整性，以及 CairoSVG PNG 实际光栅化。
+- GitHub Actions：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。成功运行后会上传全部 PNG 预览、HTML 图库索引和 JSON 校验报告，供逐图人工检查。
+- 说明：自动渲染证明 SVG 可被渲染器解析，不代表每一幅图的技术语义和排版已经完成出版级人工验收。
