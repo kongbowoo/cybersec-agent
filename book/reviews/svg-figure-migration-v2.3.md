@@ -54,4 +54,14 @@ CI 工作流会上传 `svg-render-previews` Artifact，包含逐幅 PNG 预览�
 
 - 字体安装与预览规范化工作流已通过一次运行，61 幅 SVG 均完成 XML 解析和 PNG 渲染。
 - 随后的面板间距修订曾暴露 SVG 根闭合标签位置问题；已对 40 幅组合图修复为先闭合分组再闭合 SVG 根节点。
-- 最终修订对应的 GitHub Actions：[SVG validation run 49458502306](https://github.com/kongbowoo/cybersec-agent/actions/runs/49458502306)。报告生成时该运行处于排队状态，需以该运行最终结果作为最后门禁。
+- 最终修订对应的 GitHub Actions：[SVG validation run 49459407840](https://github.com/kongbowoo/cybersec-agent/actions/runs/49459407840) 已成功完成：50 个章节、61 个 SVG 文件、61 个 PNG 预览全部通过 XML 解析和 CairoSVG 光栅渲染；章节 SVG 引用路径检查及 Mermaid 残留检查也通过。渲染预览 Artifact：`svg-render-previews`，Artifact ID `16842103266`。
+
+
+## 8. 人工视觉抽样结论
+
+已实际打开 PNG 预览抽查第 1 章组合图和第 36 章 Harness 图：
+- CJK 字体正常显示；SVG 画布背景与 viewBox 高度一致，图解面板不再相互覆盖或被画布裁切。
+- 第 36 章 Harness 图的层级与拒绝分支易于阅读。
+- 第 1 章自动组合图仍存在连线交叉、个别节点未连线等版式/拓扑问题。自动转换保留了识别到的节点标签与连线，但并未对所有复杂 Mermaid 语义完成人工布局重构。
+
+**结论边界：** 全书 SVG 迁移、XML 合法性、章节引用和 61 幅 PNG 实际渲染均通过；全书逐图的拓扑语义复核和出版级视觉终审尚未全部完成。早期章节的组合图仍应逐图校对，必要时按原章节图解重新绘制，而不能仅凭 CI 通过判定出版质量。
