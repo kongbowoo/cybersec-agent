@@ -107,7 +107,7 @@ def main() -> int:
              "<style>body{font:16px sans-serif;background:#f5f7fa;color:#183b56}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;padding:20px}.card{background:white;padding:12px;border:1px solid #d8e0e8;border-radius:8px}.card img{width:100%;height:auto}.card a{margin-right:12px}</style>",
              f"<h1>SVG render review · {len(results)}/{len(files)} rendered</h1><main>"]
     for item in results:
-        png = Path(item["rendered_png"]).relative_to(OUTPUT).as_posix()
+        png = (ROOT / item["rendered_png"]).relative_to(OUTPUT).as_posix()
         src = Path(item["path"]).relative_to(ROOT).as_posix()
         index.append(f"<section class='card'><h3>{src}</h3><img src='{png}' alt='Rendered SVG preview'><p><a href='../../{src}'>SVG source</a><a href='{png}'>PNG preview</a></p></section>")
     index.append("</main>")
