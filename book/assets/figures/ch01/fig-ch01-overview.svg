@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc" font-family="Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif">
 <title id="svg-title">独立技术图解</title><desc id="svg-desc">目标、观察、推理规划、授权行动与环境反馈构成闭环，状态和预算约束整个过程。</desc>
 <defs><marker id="arrow-main" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#426b91" /></marker><marker id="arrow-feedback" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16877d" /></marker></defs>
 <rect x="1" y="1" width="958" height="518" rx="18" fill="#f7f9fc" />
