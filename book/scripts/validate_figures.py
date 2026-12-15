@@ -31,6 +31,24 @@ def validate_xml(path: Path) -> dict:
         raise ValueError("viewBox must be x y width height with positive dimensions")
     if not any(el.tag == SVG_NS + "title" and (el.text or "").strip() for el in root):
         raise ValueError("missing non-empty root <title>")
+    for el in root.iter():
+        if el.tag != SVG_NS + "text":
+            continue
+        visible = "".join(el.itertext()).strip()
+        if not visible:
+            continue
+        if re.fullmatch(r"(?:STAGE|PHASE|STEP|MODULE)\s*\d+", visible, re.IGNORECASE):
+            raise ValueError(f"decorative sequence label must not appear in artwork: {visible}")
+        if re.fullmatch(r"(?:第\s*\d+\s*章|图\s*\d+[-.]\d+|Technical illustration.*)", visible, re.IGNORECASE):
+            raise ValueError(f"chapter/figure heading must stay in Markdown: {visible}")
+        font_size = el.get("font-size", "")
+        y = el.get("y", "")
+        try:
+            if float(font_size.replace("px", "")) >= 24 and float(y) <= 80:
+                raise ValueError(f"visible heading-like text must stay in Markdown: {visible}")
+        except ValueError as exc:
+            if str(exc).startswith("visible heading-like text"):
+                raise
     ids: set[str] = set()
     for el in root.iter():
         local = el.tag.rsplit("}", 1)[-1].lower()
