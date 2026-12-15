@@ -53,10 +53,12 @@ def sanitize(root: ET.Element) -> int:
         title = ET.Element(tag("title"))
         root.insert(0, title)
     title.text = "独立技术图解"
+    title.set("id", "svg-title")
     desc = root.find(tag("desc"))
     if desc is None:
         desc = ET.Element(tag("desc"))
         root.insert(1, desc)
+    desc.set("id", "svg-desc")
     if not (desc.text or "").strip():
         desc.text = "展示单一技术主题、组件关系或执行流程。"
     root.set("role", "img")
@@ -133,17 +135,17 @@ def split_overview(path: Path) -> int:
 def update_markdown(chapter: Path, image_paths: list[str]) -> bool:
     text = chapter.read_text(encoding="utf-8")
     relative = [Path(os.path.relpath(p, chapter.parent)).as_posix() for p in image_paths]
-    number_match = re.search(r"ch(\\d+)", chapter.stem)
+    number_match = re.search(r"ch(\d+)", chapter.stem)
     if not number_match:
         return False
     number = number_match.group(1)
-    pattern = re.compile(r"(?:!\\[[^\\]]*\\]\\([^)]*fig-ch" + number + r"-overview(?:-\\d+)?\\.svg\\)\\s*)+")
+    pattern = re.compile(r"(?:!\[[^\]]*\]\([^)]*fig-ch" + number + r"-overview(?:-\d+)?\.svg\)\s*)+")
     original = pattern.search(text)
     if not original:
         return False
     replacement = f"![独立技术图解]({relative[0]})"
     for p in relative[1:]:
-        replacement += f"\\n\\n![独立技术图解]({p})"
+        replacement += f"\n\n![独立技术图解]({p})"
     updated = text[:original.start()] + replacement + text[original.end():]
     if updated != text:
         chapter.write_text(updated, encoding="utf-8")
