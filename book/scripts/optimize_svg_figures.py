@@ -49,6 +49,10 @@ def sanitize(root: ET.Element) -> int:
         for child in list(parent):
             if child.tag == tag("text"):
                 value = visible_text(child)
+                if not list(child) and child.text and len(value) >= 2 and value.startswith('"') and value.endswith('"'):
+                    child.text = value[1:-1]
+                    value = child.text.strip()
+                    removed += 1
                 try:
                     large_top_heading = float(child.get("font-size", "0").replace("px", "")) >= 24 and float(child.get("y", "9999")) <= 80
                 except ValueError:
