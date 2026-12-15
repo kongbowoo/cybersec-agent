@@ -147,5 +147,5 @@
 - 设计规范：[SVG DESIGN GUIDE](assets/DESIGN-GUIDE.md)。
 - 自动化校验与 PNG 渲染：[validate_figures.py](scripts/validate_figures.py)。
 - CI 工作流：[SVG Figure XML and Render Validation](../.github/workflows/svg-figure-validation.yml)。
-- CI 对每幅 SVG 执行 XML 解析、危险/外部资源元素检查、CairoSVG PNG 光栅渲染；同时检查 50 章 Markdown 的 SVG 引用路径，并确保不残留 Mermaid 代码块。
-- 渲染预览以 GitHub Actions Artifact 形式提供。自动化渲染通过代表 XML 与渲染器能够处理文件，不替代人工审查图形布局、技术语义与不同字体环境下的视觉效果。
+- CI 对每幅 SVG 执行 XML 解析、危险/外部资源元素检查、CairoSVG PNG 光栅渲染；同时检查 50 章 Markdown 的 SVG 引用路径，并确保不残留 Mermaid 代码块。[最终运行 49459407840 全部通过：50 章、61 SVG、61 PNG](https://github.com/kongbowoo/cybersec-agent/actions/runs/49459407840)。
+- 渲染预览以 GitHub Actions Artifact（`svg-render-previews`，ID `16842103266`）形式提供。已抽查第 1 章与第 36 章 PNG；CJK 字体和画布裁切问题已修正。早期自动布局图仍需逐图审校连线拓扑，自动化渲染通过不替代出版级人工终审。
