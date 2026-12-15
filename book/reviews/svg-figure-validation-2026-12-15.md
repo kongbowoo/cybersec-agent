@@ -2,7 +2,7 @@
 
 - 日期：2026-12-15
 - 分支：`docs/v2.3-complete-50`
-- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49482279474)
+- 工作流：[SVG Figure XML and Render Validation](https://github.com/kongbowoo/cybersec-agent/actions/runs/49484137444)
 - 运行结论：成功（GitHub Actions）
 - Python：3.11
 - SVG 渲染器：CairoSVG
@@ -34,7 +34,7 @@ XML validation, Markdown reference checks and CairoSVG raster rendering passed.
 2. 清理 SVG 画布中可见的章节标题、图号、图解序号、页眉/页脚式文字；无障碍用途的 `<title>`/`<desc>` 作为元数据保留，不绘制到画布。
 3. 删除装饰性数字徽标；协议字段、阈值、端口和有技术语义的数据值不按装饰编号处理。
 4. 将章节图注放回 Markdown，图像文件本身保持可独立引用。
-5. 重绘第 1 章反馈闭环、决策范式、实验决策流程；重绘第 2 章 Agent 工具调用时序。
+5. 重绘第 1 章反馈闭环、决策范式、实验决策流程；重绘第 2 章 Agent 工具调用与聊天机器人差异；优化第 3 章感知行动闭环、第 31 章多智能体证据协同、第 36 章 Harness 控制链、第 37 章故障恢复、第 41 章信任边界、第 42 章 PCAP 解析、第 43 章 DNS RSL、第 44 章 DDoS 防护、第 45 章威胁情报、第 46～47 章服务交互和第 50 章性能验收图。
 6. 添加统一的 SVG 设计规范和自动化拆图/清理脚本。
 
 ## 检查内容
@@ -47,10 +47,10 @@ XML validation, Markdown reference checks and CairoSVG raster rendering passed.
 
 ## 渲染预览
 
-GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49482279474/artifacts/16851163947)
+GitHub Actions Artifact：[`svg-render-previews`](https://github.com/kongbowoo/cybersec-agent/actions/runs/49484137444/artifacts/16853515531)
 
 包含 144 个 PNG、HTML 图库索引和 JSON 校验报告。
 
 ## 验收边界
 
-本次已完成全书 SVG 的独立化处理、可见标题/图号清理、XML 检查和实际光栅化；第 1、2 章还进行了针对性的视觉重绘。自动渲染通过不等于 144 幅图均已完成人工出版级视觉和技术语义终审。后续仍应逐图检查复杂箭头交叉、文字密度、节点间距、长中文标签及正文语义一致性。不能将自动化校验结果表述为全书每张图均已人工审美验收。
+本次已完成全书 SVG 的独立化处理、可见标题/图号清理、XML 检查和实际光栅化；第 1、2 章还进行了针对性的视觉重绘。自动渲染通过不等于 144 幅图均已完成人工出版级视觉和技术语义终审。此次对重点图进行了结构性重绘，对 1～50 章 detail 图中的装饰性阶段编号进行了清理；仍需逐图复核剩余 overview 图的连线拓扑、语义和版面。后续仍应逐图检查复杂箭头交叉、文字密度、节点间距、长中文标签及正文语义一致性。不能将自动化校验结果表述为全书每张图均已人工审美验收。
