@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="svg-title svg-desc" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">
+<title id="svg-title">有界流量异常分析决策流程</title><desc id="svg-desc">校验观察数据和基线，计算流量倍率，达到阈值时建议人工复核，未达到阈值则继续观察直到预算耗尽，空输入返回无数据。</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#426b91"/></marker></defs><rect x="1" y="1" width="958" height="558" rx="18" fill="#f7f9fc"/>
+<rect x="365" y="28" width="230" height="58" rx="29" fill="#eaf1f8" stroke="#426b91" stroke-width="2"/><text x="480" y="64" text-anchor="middle" font-size="19" font-weight="600" fill="#183b56">读取下一条观察</text>
+<path d="M480 86V124" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M480 124L590 180L480 236L370 180Z" fill="#fff" stroke="#8aa4bd" stroke-width="2"/><text x="480" y="176" text-anchor="middle" font-size="17" font-weight="600" fill="#183b56">数据有效？</text><text x="480" y="198" text-anchor="middle" font-size="13" fill="#52677c">PPS ≥ 0，基线 &gt; 0</text>
+<path d="M590 180H760V230" fill="none" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/><text x="674" y="166" font-size="14" fill="#52677c">否</text>
+<rect x="680" y="230" width="190" height="66" rx="10" fill="#fbeceb" stroke="#c66b65" stroke-width="2"/><text x="775" y="270" text-anchor="middle" font-size="18" font-weight="600" fill="#873f3a">拒绝无效数据</text>
+<path d="M370 180H200V230" fill="none" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/><text x="276" y="166" font-size="14" fill="#52677c">是</text>
+<rect x="105" y="230" width="190" height="66" rx="10" fill="#fff" stroke="#8aa4bd" stroke-width="2"/><text x="200" y="270" text-anchor="middle" font-size="18" font-weight="600" fill="#183b56">计算 PPS / 基线</text>
+<path d="M200 296V340" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M200 340L310 396L200 452L90 396Z" fill="#fff" stroke="#8aa4bd" stroke-width="2"/><text x="200" y="392" text-anchor="middle" font-size="17" font-weight="600" fill="#183b56">倍率 ≥ 10？</text><text x="200" y="414" text-anchor="middle" font-size="13" fill="#52677c">教学阈值</text>
+<path d="M310 396H460V452" fill="none" stroke="#16877d" stroke-width="2.5" marker-end="url(#arr)"/><text x="376" y="382" font-size="14" fill="#16877d">是</text>
+<rect x="365" y="452" width="190" height="66" rx="10" fill="#e7f4f1" stroke="#16877d" stroke-width="2"/><text x="460" y="492" text-anchor="middle" font-size="18" font-weight="600" fill="#145e58">建议人工复核</text>
+<path d="M90 396H38V488H105" fill="none" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/><text x="48" y="382" font-size="14" fill="#52677c">否</text>
+<rect x="105" y="488" width="190" height="52" rx="10" fill="#edf0f5" stroke="#8b98a8" stroke-width="1.5"/><text x="200" y="520" text-anchor="middle" font-size="16" font-weight="600" fill="#33465b">继续观察 / 预算检查</text>
+<path d="M295 514H640V400" fill="none" stroke="#426b91" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="640" y="340" width="230" height="60" rx="10" fill="#fff" stroke="#8aa4bd" stroke-width="2"/><text x="755" y="376" text-anchor="middle" font-size="17" font-weight="600" fill="#183b56">预算耗尽？</text>
+<path d="M755 340V296" stroke="#426b91" stroke-width="2.5" marker-end="url(#arr)"/><text x="770" y="322" font-size="13" fill="#52677c">是：停止采集</text>
+<path d="M870 370H920V57H595" fill="none" stroke="#426b91" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/><text x="882" y="354" font-size="13" fill="#52677c">否：下一条</text>
+<text x="480" y="548" text-anchor="middle" font-size="13" fill="#64748b">空输入返回 no_data；阈值命中仅表示建议复核，不构成攻击确认</text>
+</svg>
