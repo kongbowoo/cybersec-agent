@@ -1,5 +1,9 @@
 name: SVG Figure XML and Render Validation
 
+concurrency:
+  group: svg-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
