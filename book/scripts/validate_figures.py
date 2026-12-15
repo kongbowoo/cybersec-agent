@@ -1,85 +1,128 @@
 #!/usr/bin/env python3
-"""Validate and render book SVG assets using XML parsing and CairoSVG."""
-from pathlib import Path
+"""Validate SVG XML, Markdown references and raster-render all book figures."""
+from __future__ import annotations
+import hashlib
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FIGURES = ROOT / "book" / "assets" / "figures"
+BOOK = ROOT / "book"
+FIGURES = BOOK / "assets" / "figures"
 OUTPUT = ROOT / "artifacts" / "svg-render"
+REPORT = ROOT / "artifacts" / "svg-validation.json"
 SVG_NS = "{http://www.w3.org/2000/svg}"
+
+def validate_xml(path: Path) -> dict:
+    raw = path.read_bytes()
+    tree = ET.ElementTree(ET.fromstring(raw))
+    root = tree.getroot()
+    if root.tag != SVG_NS + "svg":
+        raise ValueError("root element must be SVG namespace <svg>")
+    if not root.get("viewBox"):
+        raise ValueError("missing viewBox")
+    try:
+        values = [float(v) for v in re.split(r"[ ,]+", root.get("viewBox", "").strip())]
+    except ValueError as exc:
+        raise ValueError("viewBox must contain four numbers") from exc
+    if len(values) != 4 or values[2] <= 0 or values[3] <= 0:
+        raise ValueError("viewBox must be x y width height with positive dimensions")
+    if not any(el.tag == SVG_NS + "title" and (el.text or "").strip() for el in root):
+        raise ValueError("missing non-empty root <title>")
+    ids: set[str] = set()
+    for el in root.iter():
+        local = el.tag.rsplit("}", 1)[-1].lower()
+        if local in {"script", "foreignobject", "iframe", "image", "audio", "video"}:
+            raise ValueError(f"disallowed element: {local}")
+        ident = el.get("id")
+        if ident:
+            if ident in ids:
+                raise ValueError(f"duplicate id: {ident}")
+            ids.add(ident)
+        for key, value in el.attrib.items():
+            attr = key.rsplit("}", 1)[-1].lower()
+            if attr in {"href", "src"} and not value.startswith("#"):
+                raise ValueError(f"external resource reference: {value[:100]}")
+            if "url(" in value and not re.search(r"url\(\s*#[^)]+\s*\)", value):
+                raise ValueError(f"external CSS URL: {value[:100]}")
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(), "ids": len(ids),
+            "viewBox": root.get("viewBox")}
 
 def main() -> int:
     files = sorted(FIGURES.rglob("*.svg"))
+    chapters = sorted(BOOK.glob("part*/ch*.md"))
     if not files:
         print("ERROR: no SVG files found", file=sys.stderr)
         return 1
-    errors = []
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    try:
-        import cairosvg
-    except ImportError:
-        print("ERROR: install cairosvg to run raster render checks", file=sys.stderr)
-        return 2
-
-    rendered = 0
-    chapters = sorted((ROOT / "book").glob("part*/ch*.md"))
-    markdown_errors = []
+    errors: list[str] = []
+    chapter_refs = 0
     for chapter in chapters:
         source = chapter.read_text(encoding="utf-8")
         if "```mermaid" in source:
-            markdown_errors.append(f"{chapter.relative_to(ROOT)}: Mermaid block remains")
+            errors.append(f"{chapter.relative_to(ROOT)}: Mermaid block remains; replace with reviewed SVG")
         refs = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", source)
         if not refs:
-            markdown_errors.append(f"{chapter.relative_to(ROOT)}: no SVG image reference")
+            errors.append(f"{chapter.relative_to(ROOT)}: no SVG image reference")
         for ref in refs:
             target = (chapter.parent / ref).resolve()
             if not target.is_file() or FIGURES.resolve() not in target.parents:
-                markdown_errors.append(f"{chapter.relative_to(ROOT)}: missing or out-of-scope SVG reference {ref}")
+                errors.append(f"{chapter.relative_to(ROOT)}: missing/out-of-scope SVG reference: {ref}")
+            else:
+                chapter_refs += 1
 
+    try:
+        import cairosvg
+    except ImportError:
+        print("ERROR: CairoSVG is required: pip install cairosvg", file=sys.stderr)
+        return 2
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    results = []
     for path in files:
-        rel = path.relative_to(ROOT)
         try:
-            tree = ET.parse(path)
-            root = tree.getroot()
-            if root.tag != SVG_NS + "svg":
-                raise ValueError("root element is not SVG namespace <svg>")
-            if not root.get("viewBox"):
-                raise ValueError("missing viewBox")
-            if root.find(SVG_NS + "title") is None:
-                raise ValueError("missing accessible <title>")
-            # Make CJK font fallback deterministic in the raster preview environment.
+            item = validate_xml(path)
+            root = ET.parse(path).getroot()
+            # Explicit CJK font fallback for reproducible CI raster previews.
             for element in root.iter():
                 if element.tag == SVG_NS + "text":
                     element.set("font-family", "Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif")
-            for element in root.iter():
-                local = element.tag.rsplit("}", 1)[-1].lower()
-                if local in {"script", "foreignobject", "iframe", "image"}:
-                    raise ValueError(f"disallowed element: {local}")
-                for key, value in element.attrib.items():
-                    if key.rsplit("}", 1)[-1].lower() in {"href", "src"}:
-                        if not value.startswith("#"):
-                            raise ValueError(f"external resource reference: {value}")
-                    if "url(" in value and not re.search(r"url\(#[^)]+\)", value):
-                        raise ValueError(f"external CSS URL: {value}")
-            target = OUTPUT / rel.with_suffix(".png")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            render_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
-            cairosvg.svg2png(bytestring=render_bytes, write_to=str(target), output_width=1200)
-            if not target.exists() or target.stat().st_size < 500:
-                raise ValueError("rendered PNG is missing or unexpectedly small")
-            rendered += 1
+            png_path = OUTPUT / path.relative_to(FIGURES).with_suffix(".png")
+            png_path.parent.mkdir(parents=True, exist_ok=True)
+            png_bytes = cairosvg.svg2png(bytestring=ET.tostring(root, encoding="utf-8"),
+                                         output_width=1200)
+            png_path.write_bytes(png_bytes)
+            if not png_bytes.startswith(b"\x89PNG\r\n\x1a\n") or len(png_bytes) < 500:
+                raise ValueError("CairoSVG did not produce a valid PNG preview")
+            item["rendered_png"] = str(png_path.relative_to(ROOT))
+            item["png_bytes"] = len(png_bytes)
+            results.append(item)
         except Exception as exc:
-            errors.append(f"{rel}: {exc}")
+            errors.append(f"{path.relative_to(ROOT)}: {exc}")
 
-    print(f"Chapters: {len(chapters)}; SVG files: {len(files)}; rendered PNGs: {rendered}")
-    if markdown_errors:
-        errors.extend(markdown_errors)
+    # Human-review index links each rasterized preview and its source SVG.
+    index = ["<!doctype html><meta charset='utf-8'><title>Book SVG render review</title>",
+             "<style>body{font:16px sans-serif;background:#f5f7fa;color:#183b56}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;padding:20px}.card{background:white;padding:12px;border:1px solid #d8e0e8;border-radius:8px}.card img{width:100%;height:auto}.card a{margin-right:12px}</style>",
+             f"<h1>SVG render review · {len(results)}/{len(files)} rendered</h1><main>"]
+    for item in results:
+        png = Path(item["rendered_png"]).relative_to(ROOT).as_posix()
+        src = Path(item["path"]).relative_to(ROOT).as_posix()
+        index.append(f"<section class='card'><h3>{src}</h3><img src='../{png}' alt='Rendered SVG preview'><p><a href='../{src}'>SVG source</a><a href='../{png}'>PNG preview</a></p></section>")
+    index.append("</main>")
+    (OUTPUT / "index.html").write_text("\n".join(index), encoding="utf-8")
+
+    report = {"chapters": len(chapters), "chapter_svg_references": chapter_refs,
+              "svg_files": len(files), "xml_and_render_passed": len(results),
+              "failed": len(errors), "results": results, "errors": errors}
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Chapters: {len(chapters)} | SVG refs: {chapter_refs} | SVG files: {len(files)} | rendered: {len(results)} | errors: {len(errors)}")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("XML validation and CairoSVG raster rendering passed.")
+    print("XML validation, Markdown reference checks and CairoSVG raster rendering passed.")
     return 0
 
 if __name__ == "__main__":
